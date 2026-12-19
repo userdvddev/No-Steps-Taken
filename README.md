@@ -1,7 +1,7 @@
-# Path of Least Resistance
-**A Campus Accessible & Rain-Safe Route Finder**
+# No Steps Taken
+**A Wheelchair-First Campus Route Finder**
 
-An interactive web application built with Python and Streamlit that models a university campus as an undirected, weighted, attributed graph. It helps students, staff, and visitors find the fastest walking route between buildings while dynamically filtering out stairs or uncovered walkways.
+An interactive application built with Python and Streamlit that models the University of the Philippines Cebu campus as an undirected, weighted, attributed graph. Designed for wheelchair users in mind, it calculates the fastest **step-free** route between buildings while allowing users to avoid steep ramps and stay sheltered from the rain.
 
 ---
 
@@ -9,8 +9,8 @@ An interactive web application built with Python and Streamlit that models a uni
 
 ```text
 .
-├── campus_data.json   # Campus map data (buildings, walkways, times, accessibility/cover tags)
-├── graph.py           # Custom adjacency list implementation & Dijkstra's algorithm
+├── campus_data.json   # Campus map data (buildings, walkways, times, accessibility attributes)
+├── graph.py           # Custom adjacency list implementation & constrained Dijkstra's algorithm
 ├── app.py             # Streamlit web interface
 ├── requirements.txt   # Python dependencies
 └── README.md          # Setup and run instructions
