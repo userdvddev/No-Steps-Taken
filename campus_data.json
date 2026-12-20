@@ -1,0 +1,22 @@
+{
+  "nodes": [
+    "Entrance Gate",
+    "Admin Building",
+    "Canteen",
+    "Library",
+    "College Of Science Building",
+    "College of Management Building",
+    "Admin Field",
+    "Admin Court",
+    "Oblation Square",
+    "Kiosk Area",
+    "UP Dormitories",
+    "AS Main Building",
+    "AS Field",
+    "AS Left Building",
+    "AS Right Building"
+  ],
+  "edges": [
+    
+  ]
+}
