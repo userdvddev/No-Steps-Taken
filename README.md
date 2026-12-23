@@ -1,7 +1,7 @@
 # No Steps Taken
 **A Wheelchair-First Campus Route Finder**
 
-An interactive application built with Python and Streamlit that models the University of the Philippines Cebu campus as an undirected, weighted, attributed graph. Designed for wheelchair users in mind, it calculates the fastest **step-free** route between buildings while allowing users to avoid steep ramps and stay sheltered from the rain.
+An interactive application built with Python and Streamlit that models the University of the Philippines Cebu campus as an undirected, weighted, attributed graph. Designed for wheelchair users in mind, it calculates the fastest **step-free** route between buildings while allowing users to avoid steep ramps and survey path terrain.
 
 ---
 
