@@ -1,27 +1,27 @@
 {
-  "nodes": [
-    "Entrance Gate",
-    "Admin Building",
-    "Canteen",
-    "Library",
-    "College Of Science Building",
-    "College of Management Building",
-    "Admin Field",
-    "Volleyball Court",
-    "Basketball Court",
-    "Oblation Square",
-    "Kiosk Area",
-    "Residence Halls",
-    "Undergraduate Building",
-    "ASX Building",
-    "Fine Arts Building",
-    "Exit Gate"
-  ],
+  "nodes": {
+    "Entrance Gate": {"step_free": true},
+    "Admin Building": {"step_free": false},
+    "Canteen": {"step_free": true},
+    "Library": {"step_free": false},
+    "College Of Science Building": {"step_free": true},
+    "College of Management Building": {"step_free": false},
+    "Admin Field": {"step_free": true},
+    "Volleyball Court": {"step_free": false},
+    "Basketball Court": {"step_free": true},
+    "Oblation Square": {"step_free": false},
+    "Kiosk Area": {"step_free": true},
+    "Residence Halls": {"step_free": false},
+    "Undergraduate Building": {"step_free": false},
+    "ASX Building": {"step_free": false},
+    "Fine Arts Building": {"step_free": false},
+    "Exit Gate": {"step_free": true}
+  },
   "edges": [
     {"from": "Entrance Gate", "to": "Oblation Square", "time": 25, "step_free": true, "steep_slope": false, "covered": false},
-    {"from": "Entrance Gate", "to": "Admin Field", "time": 20, "step_free": true, "steep_slope": false, "covered": false},
+    {"from": "Entrance Gate", "to": "Admin Field", "time": 20, "step_free": false, "steep_slope": false, "covered": false},
     {"from": "Entrance Gate", "to": "Kiosk Area", "time": 20, "step_free": true, "steep_slope": false, "covered": false},
-    {"from": "Entrance Gate", "to": "Admin Building", "time": 25, "step_free": true, "steep_slope": false, "covered": false},
+    {"from": "Entrance Gate", "to": "Admin Building", "time": 25, "step_free": false, "steep_slope": false, "covered": false},
 
     {"from": "Admin Building", "to": "Kiosk Area", "time": 15, "step_free": true, "steep_slope": false, "covered": false},
     {"from": "Admin Building", "to": "Volleyball Court", "time": 30, "step_free": true, "steep_slope": false, "covered": false},
@@ -48,12 +48,12 @@
     {"from": "College of Management Building", "to": "Undergraduate Building", "time": 20, "step_free": true, "steep_slope": false, "covered": false},
     {"from": "College of Management Building", "to": "Basketball Court", "time": 10, "step_free": true, "steep_slope": false, "covered": false},
 
-    {"from": "Undergraduate Building", "to": "Fine Arts Building", "time": 25, "step_free": true, "steep_slope": false, "covered": false},
-    {"from": "Undergraduate Building", "to": "ASX Building", "time": 20, "step_free": true, "steep_slope": false, "covered": false},
+    {"from": "Undergraduate Building", "to": "Fine Arts Building", "time": 25, "step_free": false, "steep_slope": false, "covered": false},
+    {"from": "Undergraduate Building", "to": "ASX Building", "time": 20, "step_free": false, "steep_slope": false, "covered": false},
     {"from": "Undergraduate Building", "to": "Basketball Court", "time": 10, "step_free": true, "steep_slope": false, "covered": false},
     
 
-    {"from": "Basketball Court", "to": "Volleyball Court", "time": 25, "step_free": true, "steep_slope": false, "covered": false},
+    {"from": "Basketball Court", "to": "Volleyball Court", "time": 25, "step_free": true, "steep_slope": false, "covered": true},
     {"from": "Volleyball Court", "to": "Exit Gate", "time": 20, "step_free": true, "steep_slope": false, "covered": false},
     {"from": "Oblation Square", "to": "Exit Gate", "time": 20, "step_free": true, "steep_slope": false, "covered": false}  
   ]
