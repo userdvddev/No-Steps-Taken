@@ -33,7 +33,7 @@
 
     {"from": "Canteen",                        "to": "Library",                        "time": 15, "step_free": true,  "steep_slope": false, "covered": false},
     {"from": "Canteen",                        "to": "Admin Field",                    "time": 15, "step_free": true,  "steep_slope": false, "covered": false},
-    {"from": "Canteen",                        "to": "Residence Halls",                "time": 25, "step_free": true,  "steep_slope": false, "covered": false},
+    {"from": "Canteen",                        "to": "Residence Halls",                "time": 25, "step_free": false, "steep_slope": false, "covered": false},
     {"from": "Canteen",                        "to": "College Of Science Building",    "time": 20, "step_free": true,  "steep_slope": false, "covered": false},
     {"from": "Canteen",                        "to": "Kiosk Area",                     "time": 15, "step_free": true,  "steep_slope": false, "covered": false},
 
@@ -41,7 +41,7 @@
     {"from": "Library",                        "to": "Kiosk Area",                     "time": 20, "step_free": true,  "steep_slope": false, "covered": false},
 
     {"from": "College Of Science Building",    "to": "College of Management Building", "time": 25, "step_free": true,  "steep_slope": false, "covered": false},
-    {"from": "College Of Science Building",    "to": "Residence Halls",                "time": 30, "step_free": true,  "steep_slope": false, "covered": false},
+    {"from": "College Of Science Building",    "to": "Residence Halls",                "time": 30, "step_free": false,  "steep_slope": false,"covered": false},
     {"from": "College Of Science Building",    "to": "Kiosk Area",                     "time": 15, "step_free": true,  "steep_slope": false, "covered": false},
 
     {"from": "College of Management Building", "to": "Undergraduate Building",         "time": 20, "step_free": true,  "steep_slope": false, "covered": false},
