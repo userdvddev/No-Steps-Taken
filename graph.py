@@ -1,15 +1,20 @@
 import heapq
-from dataclasses import dataclass
 import json
+from dataclasses import dataclass, field
+from pathlib import Path
 
-#nodes = buildings, edges = paths
+
+# nodes = buildings, edges = walkways
 @dataclass
 class Node:
+    #A campus building or landmark and whether its entrance is step-free.
     building: str
     step_free: bool
 
+
 @dataclass
 class Edge:
+    #A walkway connecting two buildings with travel time and terrain attributes.
     from_node: str
     to_node: str
     time: int
@@ -18,136 +23,253 @@ class Edge:
     flatness: bool
 
 
-class Graph:
-    def __init__(self) -> None:
-        self.Nodes: dict[str, Node] = {}
-        self.AdjList:  dict[str, list[Edge]] = {}
+@dataclass
+class RouteResult:
+    #Result returned by Dijkstra / find_route.
 
-    def load(self, path: str) -> None:
-        with open(path, "r") as file:
+    found: bool
+    path: list[str] = field(default_factory=list)
+    edges: list[Edge] = field(default_factory=list)
+    total_time: int = 0
+    needs_help: bool = False
+    help_buildings: list[str] = field(default_factory=list)
+    help_edges: list[Edge] = field(default_factory=list)
+    warnings: list[str] = field(default_factory=list)
+
+
+class Graph:
+    #Undirected, weighted adjacency-list graph for campus wheelchair routing.   
+    def __init__(self, json_path: str | Path | None = None) -> None:
+        self.nodes: dict[str, Node] = {}
+        self.edges: dict[str, list[Edge]] = {}
+        self.unique_edges: list[Edge] = []
+        if json_path is not None:
+            self.load(json_path)
+
+    #Add a building node and initialize its adjacency list.
+    def add_node(self, building: str, step_free: bool) -> None:
+        self.nodes[building] = Node(building=building, step_free=bool(step_free))
+        self.edges.setdefault(building, [])
+
+    #Add an undirected walkway between two existing buildings.
+    def add_edge(
+        self,
+        from_node: str,
+        to_node: str,
+        time: int,
+        step_free: bool,
+        steep_slope: bool,
+        flatness: bool,
+    ) -> None:
+
+        if from_node not in self.nodes or to_node not in self.nodes:
+            raise ValueError(f"Both endpoints must exist before adding edge: {from_node!r} -> {to_node!r}")
+        if time < 0:
+            raise ValueError(f"Travel time must be non-negative, got {time!r}")
+
+        forward = Edge(from_node, to_node, int(time), bool(step_free), bool(steep_slope), bool(flatness))
+        reverse = Edge(to_node, from_node, int(time), bool(step_free), bool(steep_slope), bool(flatness))
+
+        self.edges[from_node].append(forward)
+        if from_node != to_node:
+            self.edges[to_node].append(reverse)
+        self.unique_edges.append(forward)
+
+    #Load buildings and undirected walkways from a JSON file.
+    def load(self, json_path: str | Path) -> None:
+        with Path(json_path).open("r", encoding="utf-8") as file:
             data = json.load(file)
 
-        for name, info in data["nodes"].items(): #loads in all the nodes
-            self.Nodes[name] = Node(name, info["step_free"])
-            self.AdjList[name] = [] # every time we go through a node, we create an empty list for its edges
+        self.nodes.clear()
+        self.edges.clear()
+        self.unique_edges.clear()
 
-        for name in data["edges"]: # loads in all the edges 
-            self.AdjList[name["from"]].append(Edge(name["from"], name["to"], name["time"], name["step_free"], name["steep_slope"], name["flatness"]))
-            self.AdjList[name["to"]].append(Edge(name["to"], name["from"], name["time"], name["step_free"], name["steep_slope"], name["flatness"]))
+        for name, info in data["nodes"].items():
+            self.add_node(name, info.get("step_free", True))
+
+        for item in data["edges"]:
+            self.add_edge(
+                from_node=item["from"],
+                to_node=item["to"],
+                time=item["time"],
+                step_free=item.get("step_free", True),
+                steep_slope=item.get("steep_slope", False),
+                flatness=item.get("flatness", False),
+            )
         
+    #Return all building names in map order.
+    def get_buildings(self) -> list[str]:
+        return list(self.nodes.keys())
 
-    def dijkstra(self, start: str, end: str, step_free: bool = False, steep_slope: bool = False, flatness: bool = False) -> tuple[list[str],int,int]: #returns list of nodes in path, total time, number of edges
-        if start not in self.Nodes or end not in self.Nodes:
-            return [], 0, 0
+    #Return each undirected walkway once for display and tables.
+    def get_unique_edges(self) -> list[Edge]:
 
-        if step_free and not self.Nodes[start].step_free:
-            return [], 0, 0
+        return list(self.unique_edges)
+
+
+    #Check whether a walkway passes the active UI filter checkboxes.
+    @staticmethod
+    def edge_allowed(
+        edge: Edge,
+        *,
+        absolute_path: bool = False,
+        require_step_free: bool = True,
+        avoid_steep_slope: bool = True,
+        require_flatness: bool = False,
+    ) -> bool:
         
-        dist = {}
-        parent = {}
-        edge_count = {}
-        visited = set()
+        if absolute_path:
+            return True
+        if require_step_free and not edge.step_free:
+            return False
+        if avoid_steep_slope and edge.steep_slope:
+            return False
+        if require_flatness and not edge.flatness:
+            return False
+        return True
 
-        for node in self.Nodes: # priming the nodes with infinite distance, no parent, and 0 edges
-            dist[node] = float("inf")
-            parent[node] = None
-            edge_count[node] = 0
+    #Collect plain-language notices for endpoints and non-accessible segments.
+    def _route_warnings(self, start: str, end: str, edges: list[Edge]) -> list[str]:
+        
+        warnings: list[str] = []
+        if not self.nodes[start].step_free:
+            warnings.append(f"{start} entrance may have steps.")
+        if end != start and not self.nodes[end].step_free:
+            warnings.append(f"{end} entrance may have steps.")
+        for edge in edges:
+            if not edge.step_free:
+                warnings.append(f"Path from {edge.from_node} to {edge.to_node} has steps.")
+            if edge.steep_slope:
+                warnings.append(f"Path from {edge.from_node} to {edge.to_node} has a steep slope.")
+        return warnings
+
+    #Find the fastest valid path from start to end using Dijkstra's algorithm.
+    def dijkstra(
+        self,
+        start: str,
+        end: str,
+        *,
+        absolute_path: bool = False,
+        require_step_free: bool = True,
+        avoid_steep_slope: bool = True,
+        require_flatness: bool = False,
+    ) -> RouteResult:
+        if start not in self.nodes or end not in self.nodes:
+            raise ValueError(f"Unknown start or end building: {start!r} -> {end!r}")
+
+        if start == end:
+            return RouteResult(
+                found=True,
+                path=[start],
+                edges=[],
+                total_time=0,
+                warnings=self._route_warnings(start, end, []),
+            )
+
+        # Standard Dijkstra setup: track shortest known time, previous edge, and visited nodes.
+        dist: dict[str, float] = {node: float("inf") for node in self.nodes}
+        parent_edge: dict[str, Edge] = {}
+        visited: set[str] = set()
 
         dist[start] = 0
+        pq: list[tuple[int, str]] = [(0, start)]
 
-        prio_queue = []
-        heapq.heappush(prio_queue, (0, start))
-
-        while len(prio_queue) > 0: # looking at the node with the smallest distance from the start
-            current_time, current_node = heapq.heappop(prio_queue)
-
+        while pq:
+            current_time, current_node = heapq.heappop(pq)
             if current_node in visited:
                 continue
             visited.add(current_node)
 
-            if current_node == end: # found the node we were looking for, so we can stop searching
+            if current_node == end:
                 break
 
-            edges = self.AdjList[current_node]
-            for i in range(len(edges)): # iterating through all the edges of the current node
-                edge = edges[i]
+            for edge in self.edges[current_node]:
                 neighbor = edge.to_node
-
                 if neighbor in visited:
                     continue
-
-                if step_free == True:
-                    if edge.step_free == False or self.Nodes[neighbor].step_free == False:
-                        continue
-
-                if flatness == True:
-                    if edge.flatness == False:
-                        continue
-
-                if steep_slope == False:
-                    if edge.steep_slope == True:
-                        continue
+                if not self.edge_allowed(
+                    edge,
+                    absolute_path=absolute_path,
+                    require_step_free=require_step_free,
+                    avoid_steep_slope=avoid_steep_slope,
+                    require_flatness=require_flatness,
+                ):
+                    continue
 
                 new_time = current_time + edge.time
-
-                if new_time < dist[neighbor]: # if the new time is less than the current distance to the neighbor, we update the distance, parent, and edge count
+                if new_time < dist[neighbor]:
                     dist[neighbor] = new_time
-                    parent[neighbor] = current_node
-                    edge_count[neighbor] = edge_count[current_node] + 1
-                    heapq.heappush(prio_queue, (new_time, neighbor))
+                    parent_edge[neighbor] = edge
+                    heapq.heappush(pq, (new_time, neighbor))
 
-        if dist[end] == float("inf"): # if end is still infinite, we never found a valid way there
-            return [], 0, 0
+        if dist[end] == float("inf"):
+            return RouteResult(found=False)
 
-        path = []
+        # Reconstruct the path backwards from destination to start.
+        path: list[str] = [end]
+        route_edges: list[Edge] = []
         curr = end
-        while curr is not None:
+        while curr != start:
+            edge = parent_edge[curr]
+            route_edges.append(edge)
+            curr = edge.from_node
             path.append(curr)
-            curr = parent[curr]
+
         path.reverse()
+        route_edges.reverse()
 
-        return path, dist[end], edge_count[end]
+        return RouteResult(
+            found=True,
+            path=path,
+            edges=route_edges,
+            total_time=int(dist[end]),
+            warnings=self._route_warnings(start, end, route_edges),
+        )
 
-    def find_route(self, start: str, end: str, step_free: bool = False, steep_slope: bool = False, flatness: bool = False) -> tuple[list[str], int, int, bool, list[str], list[tuple[str, str]]]:
-        # returns:(path, total_time, edge_count, needs_help, help_buildings, help_edges)
+    def find_route(
+        self,
+        start: str,
+        end: str,
+        *,
+        absolute_path: bool = False,
+        require_step_free: bool = True,
+        avoid_steep_slope: bool = True,
+        require_flatness: bool = False,
+    ) -> RouteResult:
 
-        help_buildings = []
-        help_edges = []
+        #Two-pass route finder:
+        #Tries finding a route using all active constraints.
+        #If no step-free route exists, retry allowing steps and flag where help is needed.
 
-        # finding the path with the given constraints
-        path, total_time, edges = self.dijkstra(start, end, step_free, steep_slope, flatness)
+        result = self.dijkstra(
+            start,
+            end,
+            absolute_path=absolute_path,
+            require_step_free=require_step_free,
+            avoid_steep_slope=avoid_steep_slope,
+            require_flatness=require_flatness,
+        )
+        if result.found:
+            return result
 
-        if len(path) > 0:
-            return path, total_time, edges, False, help_buildings, help_edges
+        if require_step_free and not absolute_path:
+            fallback = self.dijkstra(
+                start,
+                end,
+                absolute_path=False,
+                require_step_free=False,
+                avoid_steep_slope=avoid_steep_slope,
+                require_flatness=require_flatness,
+            )
+            if fallback.found:
+                fallback.needs_help = True
+                fallback.help_edges = [e for e in fallback.edges if not e.step_free]
+                fallback.help_buildings = [
+                    b for b in dict.fromkeys(fallback.path) if not self.nodes[b].step_free
+                ]
+                return fallback
 
-        # does path exist if we ignore step_free constraint? (Pass 2)
-        if step_free == True:
-            path, total_time, edges = self.dijkstra(start, end, False, steep_slope, flatness)
+        return RouteResult(found=False)
 
-            if len(path) > 0:
-                # find buildings that are not step-free along the path
-                for i in range(len(path)):
-                    building_name = path[i]
-                    if self.Nodes[building_name].step_free == False:
-                        help_buildings.append(building_name)
 
-                # find edges that are not step-free along the path
-                for i in range(len(path) - 1):
-                    u = path[i]
-                    v = path[i + 1]
-
-                    adj_edges = self.AdjList[u]
-                    for j in range(len(adj_edges)):
-                        if adj_edges[j].to_node == v:
-                            if adj_edges[j].step_free == False:
-                                help_edges.append((u, v))
-                            break
-
-                return path, total_time, edges, True, help_buildings, help_edges
-
-        # can't find a path even if we ignore step_free constraint (Pass 3)
-        return [], 0, 0, False, [], []    
-
-if __name__ == "__main__":
-    g = Graph()
-    g.load("campus_data.json")
+CampusGraph = Graph
