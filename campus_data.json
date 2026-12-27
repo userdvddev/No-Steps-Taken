@@ -32,13 +32,12 @@
     {"from": "Admin Building",                 "to": "Exit Gate",                      "distance_m": 80,  "time": 100, "step_free": true,  "steep_slope": false, "flatness": false},
 
     {"from": "Canteen",                        "to": "Library",                        "distance_m": 40,  "time": 50,  "step_free": true,  "steep_slope": false, "flatness": false},
-    {"from": "Canteen",                        "to": "Admin Field",                    "distance_m": 40,  "time": 50,  "step_free": true,  "steep_slope": false, "flatness": false},
     {"from": "Canteen",                        "to": "Residence Halls",                "distance_m": 50,  "time": 63,  "step_free": false, "steep_slope": false, "flatness": false},
     {"from": "Canteen",                        "to": "College Of Science Building",    "distance_m": 50,  "time": 63,  "step_free": true,  "steep_slope": false, "flatness": false},
     {"from": "Canteen",                        "to": "Kiosk Area",                     "distance_m": 35,  "time": 44,  "step_free": true,  "steep_slope": false, "flatness": false},
 
     {"from": "Library",                        "to": "Admin Field",                    "distance_m": 10,  "time": 13,  "step_free": true,  "steep_slope": false, "flatness": false},
-    {"from": "Library",                        "to": "Kiosk Area",                     "distance_m": 80,  "time": 100, "step_free": true,  "steep_slope": false, "flatness": false},
+    {"from": "Library",                        "to": "Kiosk Area",                     "distance_m": 80,  "time": 100, "step_free": false,  "steep_slope": false, "flatness": false},
 
     {"from": "College Of Science Building",    "to": "College of Management Building", "distance_m": 70,  "time": 88,  "step_free": true,  "steep_slope": false, "flatness": false},
     {"from": "College Of Science Building",    "to": "Residence Halls",                "distance_m": 90,  "time": 113, "step_free": false, "steep_slope": false, "flatness": false},
@@ -55,6 +54,6 @@
     {"from": "Volleyball Court",               "to": "Exit Gate",                      "distance_m": 65,  "time": 81,  "step_free": true,  "steep_slope": false, "flatness": false},
     {"from": "Volleyball Court",               "to": "Undergraduate Building",         "distance_m": 75,  "time": 94,  "step_free": true,  "steep_slope": false, "flatness": false},
     {"from": "Oblation Square",                "to": "Exit Gate",                      "distance_m": 80,  "time": 100, "step_free": true,  "steep_slope": false, "flatness": false},
-    {"from": "Kiosk Area",                     "to": "Admin Field",                    "distance_m": 80,  "time": 100, "step_free": false, "steep_slope": false, "flatness": false}
+    {"from": "Kiosk Area",                     "to": "Admin Field",                    "distance_m": 20,  "time": 25, "step_free": false, "steep_slope": false, "flatness": false}
   ]
 }
