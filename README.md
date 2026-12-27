@@ -59,8 +59,4 @@ python -m pip install -r requirements.txt
 streamlit run app.py
 ```
 
-Streamlit will print a local URL, usually `http://localhost:8501`. Open that
-URL in a browser. If port 8501 is already in use, Streamlit will automatically
-choose another available port.
-
 To stop the application, press `Ctrl+C` in the terminal.
