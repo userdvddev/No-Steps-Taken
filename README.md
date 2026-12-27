@@ -9,20 +9,21 @@ An interactive application built with Python and Streamlit that models the Unive
 
 ```text
 .
-├── campus_data.json   # Campus map data (buildings, walkways, times, accessibility attributes)
+├── campus_data.json   # Campus map data
 ├── graph.py           # Custom adjacency list implementation & constrained Dijkstra's algorithm
-├── app.py             # Streamlit route finder and interactive campus map
-├── map.py              # Campus map layout, SVG generation, and asset loading
+├── app.py             # App setup, route calculation, and session state
+├── ui.py              # Streamlit form and route-result rendering
+├── map.py             # Campus map layout, SVG generation, and asset loading
 ├── assets/
 │   ├── app.css        # Application styles
 │   ├── map.css        # Interactive map styles
-│   └── map.html       # Interactive map template
+│   ├── map.html       # Interactive map template
+│   └── templates/     # Route summary, stop card, and overview HTML
 ├── requirements.txt   # Python dependencies
 └── README.md          # Setup and run instructions
 ```
 
-Walkway times in `campus_data.json` are rough 1–3 minute estimates per connection,
-not measured wheelchair travel times. Validate these estimates on campus before
-relying on them for trip planning.
+Walkway distances in `campus_data.json` are estimates, and travel times are calculated
+using a rough 0.8 m/s wheelchair speed. Actual speeds and conditions vary. 
 
 The map displays the campus network and highlights the selected route.

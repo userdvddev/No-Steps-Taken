@@ -26,7 +26,7 @@ CAMPUS_COORDS: dict[str, tuple[int, int]] = {
     "Undergraduate Building": (765, 125),
     "Fine Arts Building": (870, 92),
     "ASX Building": (880, 195),
-    "Basketball Court": (745, 265),
+    "Basketball Court": (680, 230),
     "Volleyball Court": (805, 365),
 }
 
