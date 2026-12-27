@@ -79,7 +79,9 @@ def main() -> None:
 
     render_route_summary(selection.start, selection.end, route)
     render_campus_map(graph, route, selection, has_confirmed_route=bool(confirmed_route))
-    render_route_details(graph, route, selection)
+    render_route_details(
+        graph, route, selection, has_confirmed_route=bool(confirmed_route)
+    )
     render_overview(len(buildings), len(graph.get_unique_edges()))
 
 

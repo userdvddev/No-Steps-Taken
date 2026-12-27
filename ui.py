@@ -144,7 +144,11 @@ def render_campus_map(
 
 
 def render_route_details(
-    graph: CampusGraph, route: RouteResult, selection: RouteSelection
+    graph: CampusGraph,
+    route: RouteResult,
+    selection: RouteSelection,
+    *,
+    has_confirmed_route: bool,
 ) -> None:
     with st.container():
         st.markdown('<div id="route-result"></div>', unsafe_allow_html=True)
@@ -158,10 +162,13 @@ def render_route_details(
         )
 
     if not route.found:
-        st.info(
-            "Choose your locations and access preferences above, then confirm the route to see the result.",
-            icon="🧭",
+        message = (
+            "No route matches these preferences. Try changing your access preferences "
+            "or selecting different locations."
+            if has_confirmed_route
+            else "Choose your locations and access preferences above, then confirm the route to see the result."
         )
+        st.info(message, icon="🧭")
         return
 
     if selection.absolute_path:
