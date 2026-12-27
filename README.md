@@ -14,3 +14,7 @@ An interactive application built with Python and Streamlit that models the Unive
 ├── app.py             # Streamlit web interface
 ├── requirements.txt   # Python dependencies
 └── README.md          # Setup and run instructions
+
+Walkway times in `campus_data.json` are rough 1–3 minute estimates per connection,
+not measured wheelchair travel times. Validate these estimates on campus before
+relying on them for trip planning.

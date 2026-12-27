@@ -176,6 +176,8 @@ class Graph:
 
         while pq:
             current_time, current_node = heapq.heappop(pq)
+            if current_time != dist[current_node]:
+                continue
             if current_node in visited:
                 continue
             visited.add(current_node)
