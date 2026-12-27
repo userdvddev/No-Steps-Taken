@@ -337,7 +337,7 @@ def build_campus_map_html(
     map_css = read_asset("map.css").replace("{{ROUTE_COLOR}}", route_color)
     map_template = read_asset("map.html")
     return (
-        map_template.replace("{{MAP_CSS}}", map_css)
+        map_template.replace("/* MAP_CSS */", map_css)
         .replace("{{BASE_EDGES_SVG}}", "".join(base_edges_svg))
         .replace("{{ACTIVE_EDGES_SVG}}", "".join(active_edges_svg))
         .replace("{{ROUTE_BADGES_SVG}}", "".join(route_badges_svg))
