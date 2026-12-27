@@ -1,0 +1,149 @@
+:root {
+    --ink: #292b2a;
+    --muted: #727772;
+    --paper: #f5f5f1;
+    --card: #ffffff;
+    --line: #e5e6df;
+    --accent: #783f4c;
+    --accent-soft: #f2e9eb;
+    --green: #496d5c;
+    --green-soft: #eaf1ec;
+    --amber: #87633d;
+    --amber-soft: #f6f0e5;
+}
+.stApp { background: var(--paper); color: var(--ink); }
+header[data-testid="stHeader"] {
+    position: fixed !important; top: 0; left: 0; right: 0;
+    z-index: 1002 !important; height: 3.5rem;
+    background: rgba(245, 245, 241, .97);
+    backdrop-filter: blur(10px);
+    border-bottom: 1px solid var(--line);
+}
+[data-testid="stSidebar"], [data-testid="stSidebarCollapsedControl"] { display: none !important; }
+.block-container { max-width: 1180px; padding-top: 5rem !important; padding-bottom: 3rem; }
+h1, h2, h3 { color: var(--ink) !important; letter-spacing: -0.035em; }
+p, label, [data-testid="stWidgetLabel"] p { color: var(--ink); }
+[data-testid="stAlert"] > div {
+    background: var(--card) !important;
+    border: 1px solid var(--line) !important;
+    border-radius: 12px;
+}
+[data-testid="stAlert"] p { color: var(--ink) !important; }
+[data-testid="stSelectbox"] label,
+[data-testid="stCheckbox"] label,
+[data-testid="stWidgetLabel"] p { color: var(--ink) !important; }
+[data-baseweb="select"] *, [data-baseweb="popover"] * { color: var(--ink) !important; }
+[data-testid="stMetricLabel"], [data-testid="stMetricValue"] { color: var(--ink) !important; }
+[data-testid="stVerticalBlockBorderWrapper"] {
+    background: var(--card); border-color: var(--line) !important; border-radius: 18px;
+}
+.eyebrow {
+    color: var(--accent); font-size: .73rem; font-weight: 750;
+    letter-spacing: .13em; text-transform: uppercase; margin-bottom: .45rem;
+}
+.hero-title { color: var(--ink); font-size: clamp(2rem, 4vw, 3.25rem); line-height: 1.08; font-weight: 720; margin: 0; white-space: nowrap; }
+.hero-copy { color: var(--muted); font-size: 1.02rem; margin-top: .75rem; max-width: 100%; }
+@media (min-width: 700px) { .hero-copy { white-space: nowrap; } }
+.section-title { color: var(--ink); font-size: 1.2rem; font-weight: 700; margin: 0 0 .25rem; }
+.section-copy { color: var(--muted); font-size: .9rem; margin: 0 0 1rem; }
+.panel {
+    color: var(--ink); background: var(--card); border: 1px solid var(--line); border-radius: 18px;
+    padding: 1.35rem 1.45rem; margin: .55rem 0 1.05rem;
+    box-shadow: 0 5px 18px rgba(34, 39, 34, .035);
+}
+.route-highlight {
+    display: flex; flex-direction: column; gap: 1.35rem;
+    width: 100%; box-sizing: border-box;
+    padding: 1.7rem 2rem;
+}
+.route-highlight-location {
+    display: flex; align-items: center; gap: 3rem; min-width: 0;
+}
+.route-highlight-place { display: flex; flex-direction: column; gap: .25rem; min-width: 0; }
+.route-highlight-label {
+    color: var(--muted); font-size: .82rem; font-weight: 650;
+    letter-spacing: .06em; text-transform: uppercase;
+}
+.route-highlight-name {
+    color: var(--ink); font-size: 1.35rem; font-weight: 750;
+    overflow-wrap: anywhere;
+}
+.route-highlight-details {
+    display: grid; grid-template-columns: repeat(3, minmax(0, 1fr));
+    gap: 1rem; border-top: 1px solid var(--line); padding-top: 1.15rem;
+}
+.route-highlight-stat {
+    display: flex; flex-direction: column; gap: .3rem; min-width: 0;
+}
+.route-highlight-value { color: var(--ink); font-size: 1.7rem; font-weight: 760; line-height: 1.1; }
+@media (max-width: 600px) {
+    .route-highlight { gap: 1rem; padding: 1.2rem; }
+    .route-highlight-location { gap: 1.5rem; }
+    .route-highlight-name { font-size: 1.05rem; }
+    .route-highlight-details { gap: .6rem; }
+    .route-highlight-label { font-size: .65rem; }
+    .route-highlight-value { font-size: 1.25rem; }
+}
+.stop-card {
+    display: flex; align-items: center; gap: .8rem; padding: .75rem .85rem;
+    color: var(--ink); border: 1px solid var(--line); border-radius: 12px; background: #fff;
+}
+.stop-dot {
+    display: inline-flex; flex: 0 0 30px; width: 30px; height: 30px;
+    align-items: center; justify-content: center; border-radius: 50%;
+    background: var(--green-soft); color: var(--green); font-size: .75rem; font-weight: 750;
+}
+.stop-dot.destination { background: var(--accent-soft); color: var(--accent); }
+.stop-name { font-weight: 680; color: var(--ink); }
+.stop-type { display: block; color: var(--muted); font-size: .9rem; line-height: 1.45; margin-top: .2rem; }
+[data-testid="stExpander"] {
+    margin: .25rem 0 .35rem 1.7rem;
+    border-left: 2px solid #dfe3dd;
+    padding-left: .75rem;
+}
+[data-testid="stExpander"] summary {
+    display: flex; align-items: center; justify-content: space-between;
+    color: var(--ink) !important; font-weight: 650;
+}
+[data-testid="stExpander"] summary svg { display: none; }
+[data-testid="stExpander"] summary::after {
+    content: "+"; color: var(--green); font-size: 1.35rem; font-weight: 500;
+}
+[data-testid="stExpander"] details[open] > summary::after { content: "−"; }
+.note {
+    border-radius: 12px; padding: .85rem 1rem; margin: .7rem 0;
+    color: #534b3e; background: var(--amber-soft); border: 1px solid #eee3d0;
+    font-size: .9rem;
+}
+.safe-note {
+    color: #3e594a; background: var(--green-soft); border: 1px solid #dbe8de;
+}
+.quiet-note { color: var(--muted); font-size: .82rem; margin-top: .8rem; }
+.stat-label { color: var(--muted); font-size: .82rem; }
+[data-testid="stFormSubmitButton"] button {
+    min-height: 2.8rem; border-radius: 10px;
+    background: var(--green); border: 1px solid var(--green); color: #fff !important;
+}
+[data-testid="stFormSubmitButton"] button,
+[data-testid="stFormSubmitButton"] button * {
+    color: #fff !important; opacity: 1 !important;
+}
+[data-testid="stFormSubmitButton"] button:hover {
+    background: #3e5e4e; border-color: #3e5e4e;
+}
+[data-testid="stCheckbox"] [role="checkbox"] {
+    background: #fff !important; border-color: #9da69f !important;
+}
+[data-testid="stCheckbox"] [role="checkbox"][aria-checked="true"] {
+    background: var(--green) !important; border-color: var(--green) !important;
+}
+[data-testid="stCheckbox"] [role="checkbox"][aria-checked="true"] svg {
+    color: #fff !important; fill: #fff !important;
+}
+#route-result { scroll-margin-top: 5rem; }
+div.stButton > button {
+    border-radius: 10px; border: 1px solid #d8d9d2; color: var(--ink);
+}
+div.stButton > button[kind="primary"] {
+    background: var(--accent); border-color: var(--accent); color: white;
+}
